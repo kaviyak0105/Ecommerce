@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Karvi Gifts</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ========== HEADER ========== -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo">🎁</div>
+                <h2>Karvi Gifts</h2>
+            </div>
+            <h6 class="tagline">PERSONALIZED ONLINE GIFT STORE</h6>
+        </div>
+    </header>
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav>
+        <div class="container">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="products.html">Products</a>
+                </li>
+                <li class="nav-item">
+                    <a href="cart.html">Cart<span class="nav-badge" id="cart-badge">0</span></a>
+                </li>
+                <li class="nav-item">
+                    <a href="wishlist.html">Wishlist<span class="nav-badge" id="wishlist-badge">0</span></a>
+                </li>
+                <li class="nav-item">
+                    <a href="login.html">
+                    <span id="user-name">Login</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ========== PRODUCTS SECTION ========== -->
+    <section style="background: var(--bg-color); min-height: 100vh;">
+        <div class="container">
+            <h2 class="section-title">Our Collection</h2>
+
+            <!-- Search Bar -->
+            <div style="margin-bottom: 2rem; text-align: center;">
+                <div style="position: relative; max-width: 500px; margin: 0 auto;">
+                    <input
+                        type="text"
+                        id="product-search"
+                        placeholder="Search for gifts..."
+                        style="width: 100%; padding: 1rem 3rem 1rem 1rem; border: 2px solid var(--border-color); border-radius: 50px; font-size: 1rem; background: white; box-shadow: var(--shadow); transition: var(--transition);"
+                        onfocus="this.style.borderColor='var(--primary-color)'; this.style.boxShadow='0 0 0 3px rgba(163, 118, 162, 0.1)';"
+                        onblur="this.style.borderColor='var(--border-color)'; this.style.boxShadow='var(--shadow)';"
+                    >
+                    <span style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-light); font-size: 1.2rem;">🔍</span>
+                </div>
+            </div>
+
+            <!-- Product Categories -->
+            <div class="category-bar" style="display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; justify-content: center;">
+                <button class="category-btn active" onclick="filterProductsByCategory('all')" data-category="all">All Products</button>
+                <button class="category-btn" onclick="filterProductsByCategory('mug')" data-category="mug">Mugs ☕</button>
+                <button class="category-btn" onclick="filterProductsByCategory('tshirt')" data-category="tshirt">T-Shirts 👕</button>
+                <button class="category-btn" onclick="filterProductsByCategory('keychain')" data-category="keychain">Keychains 🔑</button>
+                <button class="category-btn" onclick="filterProductsByCategory('pillow')" data-category="pillow">Pillows 🛏️</button>
+                <button class="category-btn" onclick="filterProductsByCategory('mobile')" data-category="mobile">Phone Cases 📱</button>
+            </div>
+
+            <!-- T-Shirt Product Section -->
+            <div id="tshirt-card" class="product-card" style="max-width: 680px; margin: 0 auto 2rem; border-radius: 12px; box-shadow: var(--shadow); background: white; overflow: hidden;" data-category="tshirt">
+                <div class="product-image" style="height: 220px; font-size: 4rem; display: flex; align-items: center; justify-content: center; background: #8b6889;">
+                    <img src="images/Tshirt.png" class="product-img" alt="T-Shirt" style="max-height: 100%; max-width: 100%; object-fit: contain;">
+                </div>
+                   <span style="background: #693a5b;"></span>
+                <div class="product-info" style="padding: 1.5rem;">
+                    <div class="product-category" style="color: var(--primary-color); font-weight: 600; margin-bottom: 0.5rem;">T-Shirt</div>
+                    <h3 class="product-name" style="font-size: 1.5rem; margin-bottom: 0.5rem;">Karvi Premium T-Shirt</h3>
+                    <div class="product-price" style="font-size: 1.2rem; color: var(--primary-color); margin-bottom: 0.5rem;">₹399</div>
+                    <div class="product-rating" style="margin-bottom: 1rem;">
+                        <span class="rating-stars">★★★★☆</span>
+                        <span class="rating-count">112 reviews</span>
+                    </div>
+                    <p style="color: var(--text-light); margin-bottom: 1rem;">High-quality customizable white T-shirt</p>
+
+                    <!-- Color Indicator -->
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                        <span style="font-size: 0.9rem; color: #555;">Color: White</span>
+                        <span style="display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 1px solid #ccc;"></span>
+                    </div>
+
+                    <!-- Size Selection -->
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Select Size:</label>
+                        <div class="size-options" id="size-options" style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                            <button type="button" class="size-pill active" data-size="S">S</button>
+                            <button type="button" class="size-pill" data-size="M">M</button>
+                            <button type="button" class="size-pill" data-size="L">L</button>
+                            <button type="button" class="size-pill" data-size="XL">XL</button>
+                            <button type="button" class="size-pill" data-size="XXL">XXL</button>
+                            <button type="button" class="size-pill" data-size="XXXL">XXXL</button>
+                        </div>
+                    </div>
+
+                   <!-- Actions -->
+<div class="product-actions" style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+    <button class="btn-wishlist" id="tshirt-wishlist-btn" onclick="toggleWishlist('tshirt-featured', event)" title="Add to Wishlist">♡</button>
+    <button class="btn btn-primary" style="flex: 1; padding: 1rem; font-size: 1rem; border-radius: 8px;" onclick="openPreviewModal('tshirt-featured')">Add to Cart</button>
+    <button onclick="openProductReviews('tshirt-featured', 'Karvi Premium T-Shirt')" style="padding:0.5rem 0.75rem; background:white; border:2px solid var(--primary-color); color:var(--primary-color); border-radius:8px; cursor:pointer; font-size:1rem;">⭐</button>
+</div>
+                    <p id="tshirt-status" style="font-size: 0.9rem; color: var(--primary-color); margin-top: 0.75rem; display: none;">Added to cart!</p>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PREVIEW MODAL ========== -->
+    <div id="preview-modal" class="modal">
+        <div class="modal-content" id="modal-preview-content">
+            <!-- Preview content will be loaded here -->
+        </div>
+    </div>
+
+    <!-- ========== PRODUCT REVIEW MODAL ========== -->
+    <div id="review-modal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <span class="close-btn" onclick="closeReviewModal()">&times;</span>
+            <h2 style="margin-bottom: 1rem; color: var(--primary-color);" id="product-review-title">Product Reviews</h2>
+            <div id="review-product-info" style="margin-bottom: 1rem;"></div>
+            <div id="review-list" style="max-height: 300px; overflow-y: auto; margin-bottom: 1rem;"></div>
+            
+        </div>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="container">
+            <div class="footer-section">
+                <h4>About Us</h4>
+                <ul>
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="help.html">Help Center</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="products.html">Shop Products</a></li>
+                    <li><a href="bestsellers.html">Best Sellers</a></li>
+                    <li><a href="giftideas.html">Gift Ideas</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms & Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Karvi Gifts. All rights reserved. | Made with ❤️ for special moments.</p>
+        </div>
+    </footer>
+
+    <script src="js/products-data.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase.js"></script>
+    <script src="js/reviews.js"></script>
+    <script src="js/checkout.js"></script>
+    <script src="js/app.js"></script>
+   <script>
+    let selectedSize = 'S';
+
+document.addEventListener('DOMContentLoaded', () => {
+    initProductsPage();
+    initializeTshirtControls();
+    const qtyInput = document.getElementById('tshirt-quantity');
+    if (qtyInput) qtyInput.value = 1;
+
+    const customImageInput = document.getElementById('custom-image');
+    if (customImageInput) {
+        customImageInput.addEventListener('change', function () {
+            const fileError = document.getElementById('file-error');
+            if (fileError && this.files.length > 0) {
+                fileError.style.display = 'none';
+            }
+        });
+    }
+
+    // ✅ T-shirt wishlist button state update
+    const tshirtWishlistBtn = document.getElementById('tshirt-wishlist-btn');
+    if (tshirtWishlistBtn) {
+        const inWishlist = wishlist.some(item => String(item.id) === 'tshirt-featured');
+        if (inWishlist) {
+            tshirtWishlistBtn.classList.add('added');
+        }
+    }
+});
+
+    function initializeTshirtControls() {
+    const sizeButtons = document.querySelectorAll('.size-pill');
+    sizeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            sizeButtons.forEach((p) => p.classList.remove('active'));
+            btn.classList.add('active');
+            selectedSize = btn.dataset.size; // ✅ இது update ஆகுதா?
+        });
+    });
+}
+
+    function addTshirtToCart() {
+        // Use preview mechanism for adding t-shirts to cart
+        openPreviewModal('tshirt-featured');
+    }
+</script>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Sellers - Karvi Gifts</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo">🎁</div>
+                <h2>Karvi Gifts</h2>
+            </div>
+            <h6 class="tagline">PERSONALIZED ONLINE GIFT STORE</h6>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html">Home</a></li>
+                <li class="nav-item"><a href="products.html">Products</a></li>
+                <li class="nav-item"><a href="cart.html">Cart<span class="nav-badge" id="cart-badge">0</span></a></li>
+                <li class="nav-item"><a href="wishlist.html">Wishlist<span class="nav-badge" id="wishlist-badge">0</span></a></li>
+                <li class="nav-item"><a href="login.html"><span id="user-name">Login</span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section style="background: var(--bg-color); min-height: 80vh; padding: 3rem 1rem;">
+        <div class="container">
+            <h2 class="section-title">⭐ Best Sellers</h2>
+            <p style="text-align: center; color: var(--text-light); margin-bottom: 2rem;">Our most loved & top-rated products!</p>
+
+            <!-- Best Sellers Badge -->
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <span style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white; padding: 0.5rem 1.5rem; border-radius: 50px; font-weight: 600; font-size: 0.9rem;">🏆 Top Rated Products</span>
+            </div>
+
+            <div class="products-grid" id="bestsellers-grid">
+                <!-- Best sellers will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Preview Modal -->
+    <div id="preview-modal" class="modal">
+        <div class="modal-content" id="modal-preview-content"></div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-section">
+                <h4>About Us</h4>
+                <ul>
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="help.html">Help Center</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="products.html">Shop Products</a></li>
+                    <li><a href="bestsellers.html">Best Sellers</a></li>
+                    <li><a href="giftideas.html">Gift Ideas</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms & Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Karvi Gifts. All rights reserved. | Made with ❤️ for special moments.</p>
+        </div>
+    </footer>
+
+    <script src="js/products-data.js"></script>
+    <script src="js/firebase.js"></script>
+    <script src="js/reviews.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            updateNavBadges();
+            checkLoginStatus();
+
+            // Sort by rating — top 8 best sellers
+            const bestSellers = [...productsData]
+                .sort((a, b) => b.rating - a.rating)
+                .slice(0, 8);
+
+            const grid = document.getElementById('bestsellers-grid');
+            if (grid) {
+                grid.innerHTML = bestSellers.map(product => `
+                    <div class="product-card" data-product-id="${product.id}">
+                        <div style="position: relative;">
+                            <div class="product-image">
+                                <img src="${product.images}" alt="${product.name}" style="max-height: 100%; max-width: 100%; object-fit: contain;">
+                            </div>
+                            <span style="position: absolute; top: 10px; left: 10px; background: linear-gradient(135deg, #f39c12, #e67e22); color: white; padding: 0.25rem 0.75rem; border-radius: 50px; font-size: 0.8rem; font-weight: 700;">🏆 Best Seller</span>
+                        </div>
+                        <div class="product-info" style="padding: 1rem 1.5rem 1.5rem;">
+                            <div class="product-category">${product.category}</div>
+                            <h3 class="product-name">${product.name}</h3>
+                            <div class="product-price">₹${product.price}</div>
+                            <div class="product-rating" style="margin-bottom: 1rem;">
+                                <span class="rating-stars">${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5 - Math.floor(product.rating))}</span>
+                                <span class="rating-count">${product.reviews} reviews</span>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="btn-wishlist" onclick="toggleWishlist('${product.id}', event)">♡</button>
+                                <button class="btn-add-cart" style="flex: 1;" onclick="openPreviewModal('${product.id}')">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        });
+    </script>
+</body>
+</html>

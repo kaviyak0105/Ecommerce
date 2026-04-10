@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Success - Karvi Gifts</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .success-container {
+            max-width: 600px;
+            margin: 4rem auto;
+            padding: 3rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .success-icon {
+            font-size: 6rem;
+            margin-bottom: 1.5rem;
+            animation: bounce 0.6s ease-in-out;
+        }
+
+        .success-heading {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .success-message {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .order-details {
+            background: var(--light-color);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .order-id {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .delivery-info {
+            color: var(--text-dark);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .success-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .success-buttons .btn {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 10px;
+            min-width: 160px;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .success-container {
+                margin: 2rem auto;
+                padding: 2rem 1.5rem;
+            }
+
+            .success-heading {
+                font-size: 2rem;
+            }
+
+            .success-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .success-buttons .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== HEADER ========== -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo">🎁</div>
+                <h2>Karvi Gifts</h2>
+            </div>
+            <h6 class="tagline">PERSONALIZED ONLINE GIFT STORE</h6>
+        </div>
+    </header>
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav>
+        <div class="container">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="products.html">Products</a>
+                </li>
+                <li class="nav-item">
+                    <a href="cart.html">Cart<span class="nav-badge" id="cart-badge">0</span></a>
+                </li>
+                <li class="nav-item">
+                    <a href="wishlist.html">Wishlist<span class="nav-badge" id="wishlist-badge">0</span></a>
+                </li>
+                <li class="nav-item">
+                    <a href="login.html" id="user-name">Login</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ========== SUCCESS CONTENT ========== -->
+    <section style="background: var(--bg-color); min-height: 70vh; padding: 2rem 1rem;">
+        <div class="container">
+            <div class="success-container">
+                <div class="success-icon">🎉</div>
+                <h1 class="success-heading">Order Placed Successfully!</h1>
+                <p class="success-message">
+                    Thank you for choosing Karvi Gifts! Your personalized gifts are being prepared with love and care.
+                </p>
+
+                <div class="order-details">
+                    <div class="order-id" id="order-id-display">Loading...</div>
+                    <div class="delivery-info">
+                        <strong>Estimated Delivery:</strong> 3-5 business days<br>
+                        <small>You will receive an email confirmation shortly with tracking details.</small>
+                    </div>
+                </div>
+
+                <div class="success-buttons">
+                    <a href="products.html" class="btn btn-primary">Continue Shopping</a>
+                    <a href="index.html" class="btn" style="background: white; border: 2px solid var(--primary-color); color: var(--primary-color);">Go to Home</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="container">
+            <div class="footer-section">
+                <h4>About Us</h4>
+                <ul>
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="help.html">Help Center</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="products.html">Shop Products</a></li>
+                    <li><a href="bestsellers.html">Best Sellers</a></li>
+                    <li><a href="giftideas.html">Gift Ideas</a></li>
+                </ul>
+                <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms & Conditions</a></li>
+                </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/products-data.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Load order ID from localStorage and display it
+        document.addEventListener('DOMContentLoaded', function() {
+            const orderId = localStorage.getItem('karviLastOrderId');
+            const orderIdDisplay = document.getElementById('order-id-display');
+
+            if (orderId) {
+                orderIdDisplay.textContent = `Order ID: ${orderId}`;
+                // Clear the temporary order ID from localStorage
+                localStorage.removeItem('karviLastOrderId');
+            } else {
+                orderIdDisplay.textContent = 'Order ID: Not Available';
+            }
+
+            // Update navigation badges
+            updateNavBadges();
+            checkLoginStatus();
+        });
+    </script>
+</body>
+</html>
